@@ -22,6 +22,12 @@ Komut satırından tek seferde:
 sqlcmd -S localhost -E -f 65001 -i 01_schema.sql -i 02_data.sql -i 03_sp.sql -i 04_triggers.sql -i 05_query.sql
 ```
 
+Testleri çalıştırmak için (01-05 kurulduktan sonra):
+
+```
+sqlcmd -S localhost -E -f 65001 -i 06_test_senaryolari.sql
+```
+
 Örnek verideki tarihler çalıştırıldığı güne göre üretiliyor, böylece "son 12 ay" raporu her zaman dolu geliyor. SQL Server 2022'de, ayrıca 2019 uyumluluk modunda (compatibility level 150) test ettim.
 
 ## Tasarım
