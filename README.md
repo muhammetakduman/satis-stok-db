@@ -14,7 +14,7 @@ SQL Server 2019 veya üstü gerekiyor. Dosyaları bu sırayla çalıştırın:
 4. `04_triggers.sql` - trigger'lar
 5. `05_query.sql` - Rapor 1 ve Rapor 2
 
-`06_test_senaryolari.sql` ödevde istenmedi, kendi kontrolüm için yazdığım 23 test. `kanit` klasöründe test çıktıları, iki oturumla yaptığım eşzamanlılık testi ve Rapor 1'in execution plan'ı var. ER diyagramı `ER_Diyagrami_v3.png` dosyasında.
+`06_test_senaryolari.sql` ödevde istenmedi, kendi kontrolüm için yazdığım 23 test. ER diyagramı `ER_Diyagrami_v3.png` dosyasında.
 
 Komut satırından tek seferde:
 
@@ -48,7 +48,7 @@ EXEC dbo.sp_SiparisOlustur 14, 14, 1, 7, @L, @ID OUTPUT;   -- müşteri, adres, 
 
 Stok yetmezse sipariş açılmıyor, eksik ürünlerin hepsi tek hata mesajında dönüyor. Sipariş başlığı, satırlar, stok düşümü ve stok hareketi aynı transaction içinde. Biri hata verirse hepsi geri alınıyor.
 
-Aynı ürüne aynı anda iki sipariş gelirse stok eksiye düşmesin diye stok satırlarını UPDLOCK ve HOLDLOCK ile kilitleyerek okuyorum. İkinci sipariş bekliyor, birincisi bitince güncel stoğu görüyor. Farklı ürün sipariş edenler birbirini beklemiyor. Bunu iki ayrı oturumla test ettim. Test sırasında iki gereksiz bekleme çıktı, onları da düzelttim (`kanit/eszamanlilik_testleri.txt`).
+Aynı ürüne aynı anda iki sipariş gelirse stok eksiye düşmesin diye stok satırlarını UPDLOCK ve HOLDLOCK ile kilitleyerek okuyorum. İkinci sipariş bekliyor, birincisi bitince güncel stoğu görüyor. Farklı ürün sipariş edenler birbirini beklemiyor. Bunu iki ayrı oturumla test ettim. Test sırasında iki gereksiz bekleme çıktı, onları da düzelttim.
 
 SP dışarıda açılmış bir transaction içinde çağrılıp hata alırsa dıştaki transaction da geri alınır. Deadlock (1205) gelirse işlemin uygulama tarafında tekrar denenmesi gerekir.
 
@@ -95,8 +95,6 @@ Raporlarda yaptığım varsayımlar:
 - Ürün ve müşterinin güncel kategori/segment bilgisi kullanılıyor.
 
 ## İndeks ve plan notları
-
-Rapor 1'in gerçek execution plan'ı `kanit/rapor1_execution_plan.sqlplan` dosyasında, SSMS'te açılabiliyor.
 
 Siparişlerdeki tarih filtresi covering indeks (IX_Siparisler_Tarih) üzerinden okunuyor, ana tabloya dönmüyor. SiparisDetaylari ve Kargolar'da Key Lookup var. Veri büyürse şu indeksler eklenebilir:
 
