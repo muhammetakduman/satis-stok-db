@@ -1,7 +1,7 @@
 -- 05_query.sql - Raporlar
 -- Rapor 1: son 12 ay, ana kategori x şehir x ay
 -- Rapor 2: her departmanda net satışa göre ilk 3 çalışan ve yöneticisi
--- Varsayımlar ve indeks/plan notları README'de.
+-- Varsayımlar ve indeks notları README.md dosyasında.
 
 USE SatisStokDB;
 GO
