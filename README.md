@@ -94,7 +94,7 @@ Raporlarda yaptığım varsayımlar:
 - Şehir, teslimat adresinin şehri.
 - Ürün ve müşterinin güncel kategori/segment bilgisi kullanılıyor.
 
-## İndeks ve plan notları
+## İndeks ve performans notları
 
 Siparişlerdeki tarih filtresi covering indeks (IX_Siparisler_Tarih) üzerinden okunuyor, ana tabloya dönmüyor. SiparisDetaylari ve Kargolar'da Key Lookup var. Veri büyürse şu indeksler eklenebilir:
 
