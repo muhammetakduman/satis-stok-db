@@ -116,6 +116,10 @@ Siparişlerdeki tarih filtresi covering indeks (IX_Siparisler_Tarih) üzerinden 
 
 CTE'ler SQL Server'da saklanmıyor, kullanıldıkları her yerde tekrar hesaplanıyor. Veri büyürse ara sonucu #temp tabloya almak denenebilir, ama hangisinin hızlı olduğuna ölçerek karar vermek gerekir. Çok büyük veride SiparisDetaylari için columnstore indeks de düşünülebilir.
 
+## Uygulama tarafı
+
+Deadlock (1205) gelirse uygulama işlemi birkaç kez yeniden denemeli. Kendi projemde RabbitMQ consumer'larında retry policy, olaylar kaybolmasın diye de outbox tablosu kullandım. Bu veritabanında sipariş sonrası olay yayınlanacaksa aynı yapı uygulanabilir.
+
 ## Bilinen eksikler
 
 - `01_schema.sql` veritabanını silip yeniden kuruyor, sadece kurulum ve demo için.
