@@ -56,7 +56,7 @@ Stok yetmezse sipariş açılmıyor, eksik ürünlerin hepsi tek hata mesajında
 
 Aynı ürüne aynı anda iki sipariş gelirse stok eksiye düşmesin diye stok satırlarını UPDLOCK ve HOLDLOCK ile kilitleyerek okuyorum. İkinci sipariş bekliyor, birincisi bitince güncel stoğu görüyor. Farklı ürün sipariş edenler birbirini beklemiyor. Bunu iki ayrı oturumla test ettim. Test sırasında iki gereksiz bekleme çıktı, onları da düzelttim.
 
-Aynı yaklaşımı kendi Spring Boot projemde de kullanıyorum (github.com/muhammetakduman/stockTrackerMicroservicesMQ). Stok satırını JPA'da PESSIMISTIC_WRITE ile kilitleyerek okuyorum, bu SQL Server'daki UPDLOCK'un karşılığı. Birden fazla stok satırı kilitlenecekse deadlock olmasın diye kilitleri hep aynı sırayla (stok kalemi ID sırasına göre) alıyorum.
+Aynı yaklaşımı kendi Spring Boot projemde de kullanıyorum ([stockTrackerMicroservicesMQ](https://github.com/muhammetakduman/stockTrackerMicroservicesMQ)). Stok satırını JPA'da PESSIMISTIC_WRITE ile kilitleyerek okuyorum, bu SQL Server'daki UPDLOCK'un karşılığı. Birden fazla stok satırı kilitlenecekse deadlock olmasın diye kilitleri hep aynı sırayla (stok kalemi ID sırasına göre) alıyorum.
 
 SP dışarıda açılmış bir transaction içinde çağrılıp hata alırsa dıştaki transaction da geri alınır. Deadlock (1205) gelirse işlemin uygulama tarafında tekrar denenmesi gerekir.
 
@@ -118,7 +118,7 @@ CTE'ler SQL Server'da saklanmıyor, kullanıldıkları her yerde tekrar hesaplan
 
 ## Uygulama tarafı
 
-Deadlock (1205) gelirse uygulama işlemi birkaç kez yeniden denemeli. Kendi projemde RabbitMQ consumer'larında retry policy, olaylar kaybolmasın diye de outbox tablosu kullandım. Bu veritabanında sipariş sonrası olay yayınlanacaksa aynı yapı uygulanabilir.
+Deadlock (1205) gelirse uygulama işlemi birkaç kez yeniden denemeli. Kendi projemde ([stockTrackerMicroservicesMQ](https://github.com/muhammetakduman/stockTrackerMicroservicesMQ)) RabbitMQ consumer'larında retry policy, olaylar kaybolmasın diye de outbox tablosu kullandım. Bu veritabanında sipariş sonrası olay yayınlanacaksa aynı yapı uygulanabilir.
 
 ## Bilinen eksikler
 
