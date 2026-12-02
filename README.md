@@ -91,6 +91,8 @@ Kategori ağacını recursive CTE ile ana kategoriye bağladım. Önceki ay içi
 
 Rapor 2, her departmanda son 12 ayın net satışına göre ilk 3 çalışanı ve yöneticisini listeliyor. Satışı olmayan departmanlar da listede görünüyor.
 
+Rapor 1 tek sorgu: başındaki tarih değişkenlerinden sonra tek bir WITH ... SELECT ifadesi. Departman raporunun kırılımı farklı olduğu için onu ayrı sorgu olarak yazdım.
+
 Raporlarda yaptığım varsayımlar:
 
 - Son 12 ay, içinde bulunulan ayı da kapsıyor.
