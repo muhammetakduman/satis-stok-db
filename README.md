@@ -101,6 +101,7 @@ Raporlarda yaptığım varsayımlar:
 - İade, ürünün satıldığı aydan düşülüyor.
 - Şehir, teslimat adresinin şehri.
 - Ürün ve müşterinin güncel kategori/segment bilgisi kullanılıyor.
+- Ortalama sepet = brüt ciro / sipariş sayısı (sipariş anındaki sepet, iadeler düşülmeden).
 
 ## İndeks ve performans notları
 
