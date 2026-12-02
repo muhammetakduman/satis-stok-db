@@ -89,6 +89,8 @@ Rapor 1, son 12 ayı ana kategori, şehir ve ay bazında gösteriyor: brüt ciro
 
 Kategori ağacını recursive CTE ile ana kategoriye bağladım. Önceki ay için LAG, en çok satan ürün için ROW_NUMBER kullandım. Satış olmayan ayları 0 ile doldurdum, yoksa LAG boş ayı atlayıp yanlış ayla kıyaslıyordu.
 
+En çok satan ürün net adede göre seçiliyor, eşitlikte net ciro, sonra UrunID. Her zaman tek ürün dönüyor. Eşit olanların hepsi istenirse ROW_NUMBER yerine RANK kullanılabilir.
+
 Rapor 2, her departmanda son 12 ayın net satışına göre ilk 3 çalışanı ve yöneticisini listeliyor. Satışı olmayan departmanlar da listede görünüyor.
 
 Rapor 1 tek sorgu: başındaki tarih değişkenlerinden sonra tek bir WITH ... SELECT ifadesi. Departman raporunun kırılımı farklı olduğu için onu ayrı sorgu olarak yazdım.
